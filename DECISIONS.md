@@ -1,0 +1,30 @@
+# DECISIONS.md — Catatan Keputusan Arsitektur (ADR)
+
+Acuan dasar: `docs/BLUEPRINT_V0.2.1.md` (dikunci 27 Desember 2026).
+
+## Keputusan Terkunci Baseline v0.2.1
+
+- **ADR-001 (Stack & Repo):** React Native + Expo TypeScript (`expo-dev-client`), struktur flat repo dengan `npm` di Windows. File root scaffold (`eas.json`, `app.config.ts`/`app.json`, `package.json`, `tsconfig.json`) disiapkan pada `T-003`.
+- **ADR-002 (Workflow AI):** Kolaborasi langsung bersama Gemini ($0 biaya tambahan di atas waktu kerja, kuota layanan, dan infrastruktur). Keputusan biaya agent lokal berbayar dapat ditinjau ulang bila dibutuhkan.
+- **ADR-003 (Peran PIC):** Admin wilayah (`region_admin`) dan Danton (`danton`) **wajib** merangkap peran `officer` sebagai PIC kelurahan pada wilayah tugasnya (`subdistrict_id` terisi; `team = 'none'` untuk Danton). `subdistrict_id` nullable di skema hanya untuk akun `super_admin`/pengelola teknis murni.
+- **ADR-004 (Sumber & Foto):** Kamera dan galeri sama-sama diizinkan untuk `Pemantauan Wilayah` dan `Koordinasi Pihak Kelurahan`. Foto dikompresi 1080–1280 px (JPEG ~0.65–0.7, target 150–300 KB, EXIF dibersihkan), disimpan di bucket privat `report-photos` path `{auth_user_id}/{client_report_id}.jpg` (overwrite ditolak setelah `submitted`/`corrected`/`voided`).
+- **ADR-005 (Database RPC):** Semua mutasi dan baca inti memakai Postgres RPC `security definer`: `claim_officer_profile`, `get_my_profile`, `submit_report`, `get_today_reports`, `get_recap_status`. Idempotency `submit_report` membandingkan payload ter-normalisasi (bukan string JSON mentah).
+- **ADR-006 (Model MVP Cuaca):** `weather_condition_id` disimpan langsung di tabel `reports` untuk MVP cuaca, dan siap dipindahkan ke tabel detail per jenis laporan ketika jenis laporan kedua masuk. Kolom `report_time` dihapus; jam diturunkan dari `reported_at` timezone `Asia/Jakarta`.
+- **ADR-007 (Salam & Mapping WA):** Rentang salam `Asia/Jakarta`: `04.00–10.59` Pagi, `11.00–14.59` Siang, `15.00–17.59` Sore, `18.00–03.59` Malam. Tujuh kode cuaca dipetakan 1-ke-1 ke label WhatsApp.
+- **ADR-008 (Feed & Privasi):** Tab Laporan Hari Ini terbuka lintas seluruh wilayah untuk petugas aktif tanpa `email`/`phone`; GPS diberi label lokasi perangkat pelapor dan dibatasi untuk `super_admin` serta `region_admin`/`danton` pada wilayah tugas perannya.
+- **ADR-009 (Drive & Sheets):** Sinkronisasi memakai Edge Function `sync-reports` (batching 2–5 menit, tabel `report_sync_jobs`). `link_foto` pilot dikunci ke arsip Google Drive akses terbatas. GPS, email, dan nomor HP tidak ditulis ke Sheets.
+- **ADR-010 (Pilot):** Fokus awal Android APK internal (EAS preview build) sebelum mengeluarkan biaya Apple Developer / TestFlight iOS.
+- **ADR-011 (Urutan Eksekusi Solo):** Selesaikan alur mobile inti (`T-005` s.d. `T-015`) sebelum menyalakan penuh `T-016` dan job pembersihan orphan (`T-023`).
+
+## Catatan Implementasi Terkunci (Masuk ke Task Terkait)
+
+- **IMP-001 (untuk `T-005` — Deferred Constraint Trigger Peran):** Validasi konsistensi `officer_roles` (`region_admin`/`danton` wajib punya peran `officer`, `subdistrict_id` terisi, dan wilayah kelurahan cocok dengan `officer_roles.region_id`) **tidak** memakai trigger baris biasa. Gunakan **deferred constraint trigger** (`DEFERRABLE INITIALLY DEFERRED`) agar validasi mengecek kondisi akhir transaksi — tahan terhadap urutan insert (misal `region_admin` sebelum `officer`), perubahan `officers.subdistrict_id`, dan penghapusan peran `officer`.
+- **IMP-002 (untuk `T-005` — Constraint `app_config`):** Tabel `app_config` wajib memiliki `PRIMARY KEY` atau `UNIQUE` constraint pada kolom `platform`.
+- **IMP-003 (untuk `T-007` — Dependensi `LargeSecureStore`):** Pola `LargeSecureStore` (AES key di Secure Store + ciphertext di AsyncStorage) wajib memasang library AES dan polyfill random values yang kompatibel dengan React Native/Expo saat `T-007`.
+- **IMP-004 (untuk `T-010` — Hash SHA-256 Byte Asli):** Jangan memakai `expo-crypto` `digestStringAsync` pada string Base64 karena hash string Base64 tidak sama dengan hash byte biner JPEG. Baca byte mentah file (`Uint8Array`) dan hitung SHA-256 menggunakan library yang menerima `Uint8Array` (atau metode yang terbukti identik dengan hash biner di server).
+- **IMP-005 (untuk `T-010` — GPS Segar Saat Submit):** Bila hasil GPS paralel yang diambil saat form dibuka sudah berumur lebih dari **2 menit** ketika tombol Kirim Laporan ditekan, ambil ulang GPS secara paralel dengan timeout 5 detik.
+- **IMP-006 (untuk `T-011` — Privasi Outbox Lintas Akun):** Draft/outbox milik `auth_user_id` lama adalah data privat dan **tidak boleh** langsung ditampilkan ke akun baru yang login di perangkat yang sama. Penautan ulang hanya boleh ditawarkan bila server memastikan akun baru merujuk ke petugas/`officer_id` yang sama (misal pasca ganti email resmi); bila berbeda orang, draft lama tetap terkunci.
+- **IMP-007 (untuk `T-016` — Anti-Race `drive_folders`):** Cache tabel `drive_folders` tidak otomatis anti-race. Worker wajib berjalan sebagai single instance, memakai advisory lock per `folder_key`, atau menangani konflik insert cache lalu mencari ulang folder yang sudah dibuat agar tidak terbentuk folder ganda di Drive.
+- **IMP-008 (untuk `T-016` — Kuota Drive & OAuth Refresh Token):** Preferensi utama adalah **Google Workspace Shared Drive** (Service Account diberi akses ke Shared Drive). Gmail pribadi khusus proyek hanya cadangan; bila dipakai, status OAuth consent screen **tidak boleh** berhenti di mode *Testing* (refresh token user *External* dalam mode *Testing* kedaluwarsa dalam 7 hari).
+- **IMP-009 (untuk `T-016` & `T-017` — Inisialisasi Harian 267 Kelurahan):** Harus ada proses awal hari atau rebuild terjadwal penuh yang memastikan seluruh **267 kelurahan** tampil di `03_REKAP_TERKINI` / `01_REKAP_TERKINI` dengan status `Belum Lapor` (dan agregat di `04_REKAP_HARIAN` / `02_REKAP_HARIAN`), termasuk wilayah yang belum memiliki satu pun laporan.
+- **IMP-010 (untuk `T-021` — Runner Script Import):** Script `scripts/import-officers.ts` dijalankan dengan TypeScript runner seperti `tsx` (ditambahkan sebagai dev dependency saat `T-021`).

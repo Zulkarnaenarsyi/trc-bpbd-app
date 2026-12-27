@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Expo & React Native
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Build artifacts & signing keys
+*.apk
+*.aab
+*.ipa
+*.jks
+*.p12
+*.p8
+*.key
+*.keystore
+*.mobileprovision
+*.orig.*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.env.admin
+service-account*.json
+google-service-account*.json
+*credentials*.json
+
+# Master data petugas asli (jangan masuk Git)
+assets/master-petugas*.csv
+!assets/master-petugas-template.csv
+scripts/*.local.*
+
+# Logs & temp
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+supabase/.temp/
+supabase/.branches/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json

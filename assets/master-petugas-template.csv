@@ -1,0 +1,4 @@
+full_name,email,phone,roles,role_region_code,region_code,district_code,subdistrict_code,team,team_effective_from,is_active
+Diki,contoh.diki@gmail.com,,officer,,31.71,31.71.06,31.71.06.1001,A,2026-12-27,true
+Contoh Admin,contoh.admin@gmail.com,,officer;region_admin,31.71,31.71,31.71.01,31.71.01.1001,B,2026-12-27,true
+Contoh Danton,contoh.danton@gmail.com,,officer;danton,31.71,31.71,31.71.02,31.71.02.1002,none,2026-12-27,true
