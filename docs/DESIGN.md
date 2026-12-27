@@ -27,10 +27,12 @@ Kondisi penggunaan yang wajib diakomodasi:
 | `accentTint` | `#FFEDD5` | Banner peringatan ringan / status penting | Teks `#9A3412` |
 | `background` | `#F4F6F9` | Latar layar utama | Kontras tegas dengan kartu putih |
 | `surface` | `#FFFFFF` | Kartu, bottom nav, sheet | Border `border` |
-| `surfaceLocked` | `#E9EEF5` | Kartu identitas terkunci (read-only) | Selalu kèm ikon gembok |
+| `surfaceLocked` | `#E9EEF5` | Kartu identitas terkunci (read-only) | Selalu disetai ikon gembok |
 | `border` | `#CBD5E1` | Border kartu & tombol outlined | Minimal 1px (2px saat dipilih) |
 | `text` | `#0F172A` | Teks utama, judul, nilai data | Kontras tinggi di atas putih/abu muda |
 | `textMuted` | `#475569` | Label pendukung, metadata waktu | Tetap ≥4.5:1 |
+| `whatsapp` | `#15803D` | Tombol Bagikan Teks ke WhatsApp (hijau kontras outdoor) | Teks putih `#FFFFFF` (~5.0:1; hindari `#25D366` karena kontras rendah) |
+| `whatsappPressed` | `#166534` | State tekan tombol WhatsApp | Teks putih `#FFFFFF` |
 
 ### 2.2 Warna Status Sistem
 | Token | Latar Tint | Border / Aksen | Teks | Penggunaan |
