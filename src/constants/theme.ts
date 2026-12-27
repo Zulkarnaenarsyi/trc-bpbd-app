@@ -3,58 +3,68 @@ import type { WeatherConditionCode } from '../types/report';
 export const COLORS = {
   primary: '#0B3A6E',
   primaryPressed: '#082B52',
-  primarySoft: '#E8F0F8',
+  primaryTint: '#E8F0FA',
 
-  // Default kontras tinggi (AA) — sesuaikan jika hex di DESIGN.md berbeda
   accent: '#C2410C',
   accentPressed: '#9A3412',
-  accentSoft: '#FFF7ED',
+  accentTint: '#FFEDD5',
 
   background: '#F4F6F9',
   surface: '#FFFFFF',
+  surfaceLocked: '#E9EEF5',
   surfaceMuted: '#F1F5F9',
+
   border: '#CBD5E1',
   borderStrong: '#94A3B8',
 
   text: '#0F172A',
   textSecondary: '#334155',
-  muted: '#475569',
+  textMuted: '#475569',
+
   disabledBg: '#E2E8F0',
   disabledText: '#64748B',
 
-  success: '#166534',
-  successBg: '#DCFCE7',
-  successBorder: '#86EFAC',
-
-  warning: '#92400E',
-  warningBg: '#FEF3C7',
-  warningBorder: '#FCD34D',
+  whatsapp: '#15803D',
+  whatsappPressed: '#166534',
 
   danger: '#B91C1C',
   dangerPressed: '#991B1B',
-  dangerBg: '#FEE2E2',
-  dangerBorder: '#FCA5A5',
+} as const;
 
-  info: '#1E40AF',
-  infoBg: '#DBEAFE',
-  infoBorder: '#93C5FD',
-
-  // Default tombol share WA — selaraskan dengan token di docs/DESIGN.md
-  whatsapp: '#128C7E',
-  whatsappPressed: '#0D6E63',
+export const STATUS_COLORS = {
+  success: {
+    bg: '#DCFCE7',
+    border: '#15803D',
+    text: '#14532D',
+  },
+  warning: {
+    bg: '#FEF3C7',
+    border: '#B45309',
+    text: '#78350F',
+  },
+  danger: {
+    bg: '#FEE2E2',
+    border: '#B91C1C',
+    text: '#7F1D1D',
+  },
+  info: {
+    bg: '#E0F2FE',
+    border: '#0369A1',
+    text: '#0C4A6E',
+  },
 } as const;
 
 export const WEATHER_COLORS: Record<
   WeatherConditionCode,
-  { icon: string; bg: string; border: string }
+  { bg: string; text: string; border: string }
 > = {
-  clear: { icon: '#B45309', bg: '#FEF3C7', border: '#D97706' },
-  partly_cloudy: { icon: '#0369A1', bg: '#E0F2FE', border: '#0284C7' },
-  cloudy: { icon: '#475569', bg: '#F1F5F9', border: '#64748B' },
-  light_rain: { icon: '#0E7490', bg: '#ECFEFF', border: '#0891B2' },
-  moderate_rain: { icon: '#1D4ED8', bg: '#EFF6FF', border: '#2563EB' },
-  heavy_rain: { icon: '#0B3A6E', bg: '#DBEAFE', border: '#1D4ED8' },
-  strong_wind: { icon: '#0F766E', bg: '#CCFBF1', border: '#0D9488' },
+  clear: { bg: '#FEF9C3', text: '#854D0E', border: '#EAB308' },
+  partly_cloudy: { bg: '#F1F5F9', text: '#334155', border: '#94A3B8' },
+  cloudy: { bg: '#E2E8F0', text: '#1E293B', border: '#64748B' },
+  light_rain: { bg: '#E0F2FE', text: '#075985', border: '#38BDF8' },
+  moderate_rain: { bg: '#DBEAFE', text: '#1E40AF', border: '#3B82F6' },
+  heavy_rain: { bg: '#CBD5E1', text: '#0F172A', border: '#1E3A8A' },
+  strong_wind: { bg: '#CCFBF1', text: '#115E59', border: '#0D9488' },
 };
 
 export const SPACING = {
@@ -68,6 +78,7 @@ export const SPACING = {
 
 export const RADIUS = {
   sm: 8,
+  thumb: 10,
   md: 12,
   lg: 16,
   pill: 999,
@@ -76,16 +87,27 @@ export const RADIUS = {
 export const TOUCH = {
   minTarget: 48,
   primaryTarget: 56,
+  heroTarget: 64,
 } as const;
 
 export const TYPOGRAPHY = {
-  caption: 13,
-  body: 16,
-  bodyLarge: 17,
-  label: 16,
-  title: 18,
-  heading: 20,
-  display: 24,
+  badge: 13,
+  meta: 14,
+  bodyImportant: 16,
+  buttonLabel: 16,
+  cardTitle: 16,
+  sectionTitle: 17,
+  screenTitle: 20,
+} as const;
+
+export const LINE_HEIGHT = {
+  badge: 16,
+  meta: 20,
+  bodyImportant: 24,
+  buttonLabel: 22,
+  cardTitle: 22,
+  sectionTitle: 24,
+  screenTitle: 26,
 } as const;
 
 export const LAYOUT = {

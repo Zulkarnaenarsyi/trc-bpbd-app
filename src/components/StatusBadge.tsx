@@ -1,6 +1,13 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
-import { COLORS, RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
+import {
+  COLORS,
+  LINE_HEIGHT,
+  RADIUS,
+  SPACING,
+  STATUS_COLORS,
+  TYPOGRAPHY,
+} from '../constants/theme';
 import type { IconName } from '../constants/weather';
 import type { OutboxState } from '../types/report';
 
@@ -34,30 +41,14 @@ const TONE_STYLES: Record<
     text: COLORS.textSecondary,
   },
   primary: {
-    bg: COLORS.primarySoft,
+    bg: COLORS.primaryTint,
     border: COLORS.primary,
     text: COLORS.primary,
   },
-  info: {
-    bg: COLORS.infoBg,
-    border: COLORS.infoBorder,
-    text: COLORS.info,
-  },
-  success: {
-    bg: COLORS.successBg,
-    border: COLORS.successBorder,
-    text: COLORS.success,
-  },
-  warning: {
-    bg: COLORS.warningBg,
-    border: COLORS.warningBorder,
-    text: COLORS.warning,
-  },
-  danger: {
-    bg: COLORS.dangerBg,
-    border: COLORS.dangerBorder,
-    text: COLORS.danger,
-  },
+  info: STATUS_COLORS.info,
+  success: STATUS_COLORS.success,
+  warning: STATUS_COLORS.warning,
+  danger: STATUS_COLORS.danger,
 };
 
 const OUTBOX_STATUS_META: Record<
@@ -71,7 +62,7 @@ const OUTBOX_STATUS_META: Record<
   },
   queued: {
     label: 'Menunggu kirim',
-    tone: 'info',
+    tone: 'warning',
     icon: 'clock-outline',
   },
   uploading_photo: {
@@ -153,8 +144,9 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.xs,
   },
   label: {
-    fontSize: TYPOGRAPHY.caption,
-    fontWeight: '700',
+    fontSize: TYPOGRAPHY.badge,
+    lineHeight: LINE_HEIGHT.badge,
+    fontWeight: '600',
     flexShrink: 1,
   },
 });

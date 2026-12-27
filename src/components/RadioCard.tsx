@@ -1,6 +1,13 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { COLORS, RADIUS, SPACING, TOUCH, TYPOGRAPHY } from '../constants/theme';
+import {
+  COLORS,
+  LINE_HEIGHT,
+  RADIUS,
+  SPACING,
+  TOUCH,
+  TYPOGRAPHY,
+} from '../constants/theme';
 import type { IconName } from '../constants/weather';
 
 export type RadioCardProps = {
@@ -23,13 +30,18 @@ export function RadioCard({
   description,
   icon,
   accentColor = COLORS.primary,
-  accentBgColor = COLORS.primarySoft,
+  accentBgColor = COLORS.primaryTint,
   accentBorderColor = COLORS.primary,
   disabled = false,
   testID,
 }: RadioCardProps) {
   const iconColor = disabled ? COLORS.disabledText : accentColor;
   const iconBg = disabled ? COLORS.disabledBg : accentBgColor;
+  const radioColor = disabled
+    ? COLORS.borderStrong
+    : selected
+      ? accentColor
+      : COLORS.borderStrong;
 
   return (
     <Pressable
@@ -64,6 +76,9 @@ export function RadioCard({
             styles.iconBox,
             {
               backgroundColor: selected && !disabled ? COLORS.surface : iconBg,
+              borderColor:
+                selected && !disabled ? accentBorderColor : 'transparent',
+              borderWidth: 1,
             },
           ]}
         >
@@ -84,7 +99,7 @@ export function RadioCard({
           <Text
             style={[
               styles.description,
-              { color: disabled ? COLORS.disabledText : COLORS.muted },
+              { color: disabled ? COLORS.disabledText : COLORS.textMuted },
             ]}
           >
             {description}
@@ -92,26 +107,13 @@ export function RadioCard({
         ) : null}
       </View>
 
-      <View
-        style={[
-          styles.radioOuter,
-          {
-            borderColor: disabled
-              ? COLORS.borderStrong
-              : selected
-                ? accentBorderColor
-                : COLORS.borderStrong,
-          },
-        ]}
-      >
+      <View style={[styles.radioOuter, { borderColor: radioColor }]}>
         {selected ? (
           <View
             style={[
               styles.radioInner,
               {
-                backgroundColor: disabled
-                  ? COLORS.disabledText
-                  : accentBorderColor,
+                backgroundColor: disabled ? COLORS.disabledText : accentColor,
               },
             ]}
           />
@@ -144,11 +146,13 @@ const styles = StyleSheet.create({
     gap: SPACING.xs,
   },
   label: {
-    fontSize: TYPOGRAPHY.body,
-    fontWeight: '700',
+    fontSize: TYPOGRAPHY.cardTitle,
+    lineHeight: LINE_HEIGHT.cardTitle,
+    fontWeight: '600',
   },
   description: {
-    fontSize: TYPOGRAPHY.caption,
+    fontSize: TYPOGRAPHY.meta,
+    lineHeight: LINE_HEIGHT.meta,
     fontWeight: '500',
   },
   radioOuter: {

@@ -6,7 +6,14 @@ import {
   Text,
   View,
 } from 'react-native';
-import { COLORS, RADIUS, SPACING, TOUCH, TYPOGRAPHY } from '../constants/theme';
+import {
+  COLORS,
+  LINE_HEIGHT,
+  RADIUS,
+  SPACING,
+  TOUCH,
+  TYPOGRAPHY,
+} from '../constants/theme';
 import type { IconName } from '../constants/weather';
 
 export type FieldButtonVariant =
@@ -16,11 +23,13 @@ export type FieldButtonVariant =
   | 'whatsapp'
   | 'danger';
 
+export type FieldButtonSize = 'default' | 'compact' | 'hero';
+
 export type FieldButtonProps = {
   label: string;
   onPress: () => void;
   variant?: FieldButtonVariant;
-  size?: 'default' | 'compact';
+  size?: FieldButtonSize;
   icon?: IconName;
   loading?: boolean;
   disabled?: boolean;
@@ -65,6 +74,12 @@ const VARIANT_STYLES: Record<
   },
 };
 
+const MIN_HEIGHT_BY_SIZE: Record<FieldButtonSize, number> = {
+  compact: TOUCH.minTarget,
+  default: TOUCH.primaryTarget,
+  hero: TOUCH.heroTarget,
+};
+
 export function FieldButton({
   label,
   onPress,
@@ -80,7 +95,7 @@ export function FieldButton({
   const isDisabled = disabled || loading;
   const palette = VARIANT_STYLES[variant];
   const contentColor = isDisabled ? COLORS.disabledText : palette.text;
-  const minHeight = size === 'compact' ? TOUCH.minTarget : TOUCH.primaryTarget;
+  const minHeight = MIN_HEIGHT_BY_SIZE[size];
 
   return (
     <Pressable
@@ -109,7 +124,7 @@ export function FieldButton({
         {loading ? (
           <ActivityIndicator size="small" color={contentColor} />
         ) : icon ? (
-          <MaterialCommunityIcons name={icon} size={22} color={contentColor} />
+          <MaterialCommunityIcons name={icon} size={24} color={contentColor} />
         ) : null}
         <Text style={[styles.label, { color: contentColor }]}>{label}</Text>
       </View>
@@ -136,7 +151,8 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   label: {
-    fontSize: TYPOGRAPHY.label,
+    fontSize: TYPOGRAPHY.buttonLabel,
+    lineHeight: LINE_HEIGHT.buttonLabel,
     fontWeight: '700',
     textAlign: 'center',
     flexShrink: 1,

@@ -1,6 +1,12 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
-import { COLORS, RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
+import {
+  COLORS,
+  LINE_HEIGHT,
+  RADIUS,
+  SPACING,
+  TYPOGRAPHY,
+} from '../constants/theme';
 import type { OfficerIdentity, TeamCode } from '../types/report';
 
 export type IdentityCardProps = {
@@ -34,7 +40,7 @@ export function IdentityCard({
         <View style={styles.lockTag}>
           <MaterialCommunityIcons
             name="lock-outline"
-            size={14}
+            size={16}
             color={COLORS.primary}
           />
           <Text style={styles.lockText}>Terkunci</Text>
@@ -66,7 +72,7 @@ export function IdentityCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: COLORS.surfaceLocked,
     borderRadius: RADIUS.md,
     borderWidth: 1,
     borderColor: COLORS.border,
@@ -80,24 +86,26 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   sectionTitle: {
-    fontSize: TYPOGRAPHY.caption,
-    fontWeight: '700',
-    color: COLORS.muted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
+    fontSize: TYPOGRAPHY.meta,
+    lineHeight: LINE_HEIGHT.meta,
+    fontWeight: '600',
+    color: COLORS.textMuted,
     flexShrink: 1,
   },
   lockTag: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.xs,
-    backgroundColor: COLORS.primarySoft,
+    backgroundColor: COLORS.surface,
+    borderColor: COLORS.border,
+    borderWidth: 1,
     paddingHorizontal: SPACING.sm,
     paddingVertical: SPACING.xs,
     borderRadius: RADIUS.sm,
   },
   lockText: {
-    fontSize: TYPOGRAPHY.caption,
+    fontSize: TYPOGRAPHY.badge,
+    lineHeight: LINE_HEIGHT.badge,
     fontWeight: '600',
     color: COLORS.primary,
   },
@@ -105,12 +113,14 @@ const styles = StyleSheet.create({
     gap: SPACING.xs,
   },
   officerName: {
-    fontSize: TYPOGRAPHY.title,
+    fontSize: TYPOGRAPHY.sectionTitle,
+    lineHeight: LINE_HEIGHT.sectionTitle,
     fontWeight: '700',
     color: COLORS.text,
   },
   roleLabel: {
-    fontSize: TYPOGRAPHY.caption,
+    fontSize: TYPOGRAPHY.meta,
+    lineHeight: LINE_HEIGHT.meta,
     fontWeight: '600',
     color: COLORS.primary,
   },
@@ -127,19 +137,22 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
   },
   rowLabel: {
-    minWidth: 88,
-    fontSize: TYPOGRAPHY.body,
+    minWidth: 92,
+    fontSize: TYPOGRAPHY.bodyImportant,
+    lineHeight: LINE_HEIGHT.bodyImportant,
     fontWeight: '500',
-    color: COLORS.muted,
+    color: COLORS.textMuted,
   },
   rowValue: {
     flex: 1,
-    fontSize: TYPOGRAPHY.body,
+    fontSize: TYPOGRAPHY.bodyImportant,
+    lineHeight: LINE_HEIGHT.bodyImportant,
     fontWeight: '600',
     color: COLORS.text,
   },
   note: {
-    fontSize: TYPOGRAPHY.caption,
-    color: COLORS.muted,
+    fontSize: TYPOGRAPHY.meta,
+    lineHeight: LINE_HEIGHT.meta,
+    color: COLORS.textMuted,
   },
 });

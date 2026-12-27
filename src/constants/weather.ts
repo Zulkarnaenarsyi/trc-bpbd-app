@@ -55,19 +55,19 @@ export const WEATHER_CONDITIONS: readonly WeatherConditionOption[] = [
     code: 'light_rain',
     labelApp: 'Gerimis atau Hujan Ringan',
     labelReport: 'Hujan intensitas Ringan',
-    iconName: 'weather-partly-rainy',
+    iconName: 'weather-rainy',
   },
   {
     code: 'moderate_rain',
     labelApp: 'Hujan Sedang',
     labelReport: 'Hujan intensitas Sedang',
-    iconName: 'weather-rainy',
+    iconName: 'weather-pouring',
   },
   {
     code: 'heavy_rain',
     labelApp: 'Hujan Lebat atau Deras',
     labelReport: 'Hujan intensitas Lebat',
-    iconName: 'weather-pouring',
+    iconName: 'weather-lightning-rainy',
   },
   {
     code: 'strong_wind',
