@@ -34,6 +34,10 @@ Baseline: `docs/BLUEPRINT_V0.2.1.md`. Urutan solo: selesaikan mobile inti (`T-00
 ## Tahap 5 — Sinkronisasi Drive/Sheets, Dashboard & Operasional
 - [/] **T-016**: Edge Function `sync-reports` untuk Drive dan Sheets (batching 2–5 menit, tanpa GPS/email/HP di Sheets).
   - AC wajib (`IMP-007`, `IMP-008`, `IMP-009`): anti-race `drive_folders` (single instance / advisory lock per `folder_key` / handle konflik + query ulang); verifikasi Shared Drive Workspace dulu (bila cadangan Gmail pribadi, OAuth consent screen wajib keluar dari mode *Testing*); proses inisialisasi/rebuild harian memastikan 267 kelurahan muncul termasuk status `Belum Lapor`.
+  - [x] **T-016A**: Claim job atomik dan upsert `02_LAPORAN_LOG` kolom A:O tanpa GPS/email/HP. Terverifikasi live 30 Desember 2026: job Sheets `synced`, requeue job yang sama tetap menghasilkan satu baris pada range `A2:O2`, dan kolom P kosong.
+  - [ ] **Cleanup Sheets lama**: Bersihkan atau migrasikan tab lama yang masih memuat GPS historis setelah memastikan tidak ada data yang perlu dipertahankan.
+  - [ ] **T-016B**: Hierarki Drive Tahun/Bulan/Tanggal/Wilayah, nama file deterministik, anti-race `drive_folders`, dan idempotency Apps Script berdasarkan `report_id`; sumber Apps Script juga harus masuk repo.
+  - [ ] **T-016C**: Rebuild rekap 267 kelurahan termasuk status `Belum Lapor` dan verifikasi output rekap terkait.
 - [ ] **T-017**: `03_REKAP_TERKINI`, `04_REKAP_HARIAN`, file `Rekap Pimpinan`, dan Looker Studio (pastikan seluruh 267 kelurahan terinisialisasi tiap hari).
 - [ ] **T-018**: Test menyeluruh (offline, duplikasi, konflik ID, hash file biner cocok server, GPS segar >2 menit, privasi outbox lintas akun, timezone dekat tengah malam, deferred trigger, RLS, Storage, dan sinkronisasi Sheets/Drive).
 - [ ] **T-021**: Script `scripts/import-officers.ts` mode `--dry-run` (memakai `tsx` — `IMP-010`) dan SOP admin pilot (termasuk ganti email, pindah regu, nonaktifkan akun, koreksi/void).
@@ -60,6 +64,6 @@ Baseline audit: commit `2a633d1` pada branch `dev`, working tree bersih, dan `np
 - `T-013` sebagian: upload ke bucket privat berjalan dengan `upsert: true`; path final, penolakan overwrite pasca-`submitted`, dan pemicu otomatis wajib diuji.
 - `T-014` sebagian: RPC laporan hari ini, rekap status, pencarian UI, dan signed URL batch 3600 detik ada; pagination, privasi GPS, dan state UI belum diaudit menyeluruh.
 - `T-015` sebagian: konstanta salam WhatsApp ada; detail laporan, generator template, tombol bagikan teks/foto, dan unit test belum terbukti.
-- `T-016` sebagian dan menyimpang: worker live, tetapi masih menulis GPS ke Sheets sehingga melanggar ADR-009; skema log, claim job atomik, hierarki Drive, `IMP-007`, dan `IMP-009` belum selesai.
+- `T-016` sebagian: `T-016A` selesai dan terverifikasi live untuk claim atomik serta upsert Sheets A:O tanpa GPS/email/HP; cleanup tab Sheets lama, hierarki Drive/anti-race `drive_folders` (`T-016B`/`IMP-007`), dan rebuild rekap 267 kelurahan (`T-016C`/`IMP-009`) belum selesai.
 - Belum ada file test dan script `lint`/`test` di `package.json`.
-- Urutan penutupan berikutnya: alignment `T-016`, reproducibility migration operasional, penutupan deviasi `T-011`/`T-013`/`T-015`, audit antislop, lalu `T-017`.
+- Urutan penutupan berikutnya: cleanup tab Sheets lama, `T-016B`, reproducibility migration operasional, penutupan deviasi `T-011`/`T-013`/`T-015`, audit antislop, lalu `T-016C`/`T-017`.
